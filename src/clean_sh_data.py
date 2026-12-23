@@ -1,31 +1,38 @@
-import os
-import glob
+"""Clean the downloaded monthly files and merge them into one CSV file."""
+
+import sys
+from pathlib import Path
+
 import pandas as pd
 
-# Pfade definieren
-RAW_DATA_DIR = "data/raw-data"
-CLEANED_DATA_DIR = "data/cleaned-data"
-os.makedirs(CLEANED_DATA_DIR, exist_ok=True)
+RAW_DATA_DIR = Path("data/raw-data")
+OUTPUT_PATH = Path("data/cleaned-data/ckw_opendata_smartmeter_dataset_b_all.csv")
+COLUMNS = ["area_code", "timestamp", "num_meter", "value_kwh"]
 
-# Liste aller *.csv.gz-Dateien im RAW_DATA_DIR
-csv_files = glob.glob(os.path.join(RAW_DATA_DIR, "*.csv.gz"))
 
-# Leere Liste für DataFrames
-dfs = []
+def clean(df: pd.DataFrame) -> pd.DataFrame:
+    """Remove incomplete, impossible and duplicate readings."""
+    df = df[COLUMNS].dropna()
+    df = df[(df["num_meter"] > 0) & (df["value_kwh"] >= 0)]
+    df = df.drop_duplicates(["area_code", "timestamp"], keep="last")
+    return df.sort_values(["timestamp", "area_code"])
 
-for file_path in csv_files:
-    print(f"Lese Datei: {file_path}")
-    # Mit Pandas direkt einlesen (kompression wird erkannt)
-    df = pd.read_csv(file_path, compression="gzip")
-    dfs.append(df)
 
-# Alle DataFrames zu einem zusammenführen
-combined_df = pd.concat(dfs, ignore_index=True)
+def main() -> None:
+    files = sorted(RAW_DATA_DIR.glob("*.csv.gz"))
+    if not files:
+        sys.exit(f"No data in {RAW_DATA_DIR}. Run download_sh_data.py first.")
 
-# Pfad für das gemeinsame CSV
-OUTPUT_PATH = os.path.join(CLEANED_DATA_DIR, "ckw_opendata_smartmeter_dataset_b_all.csv")
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    # Write month by month to keep memory usage low.
+    for number, path in enumerate(files):
+        raw = pd.read_csv(path)
+        cleaned = clean(raw)
+        print(f"{path.name}: kept {len(cleaned)} of {len(raw)} rows")
+        first = number == 0
+        cleaned.to_csv(OUTPUT_PATH, mode="w" if first else "a", header=first, index=False)
+    print(f"Saved to {OUTPUT_PATH}")
 
-# Speichern als CSV (ohne Index)
-combined_df.to_csv(OUTPUT_PATH, index=False)
 
-print(f"Alle Dateien erfolgreich kombiniert und gespeichert unter {OUTPUT_PATH}")
+if __name__ == "__main__":
+    main()
