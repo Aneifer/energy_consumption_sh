@@ -10,7 +10,8 @@ import requests
 from bs4 import BeautifulSoup
 
 # URL der Seite mit den Datensätzen. Die Links darauf sind relativ zu ihr.
-PAGE_URL = "https://open.data.axpo.com/%24web/index.html"
+# Die bekanntere Adresse open.data.axpo.com hat kein gültiges Zertifikat (Stand 12/2026).
+PAGE_URL = "https://axsa4prod4publicdata4sa.blob.core.windows.net/%24web/index.html"
 OUTPUT_DIR = Path("data/raw-data")
 FILE_NAME = re.compile(r"ckw_opendata_smartmeter_dataset_b_(\d{6})\.csv\.gz")
 TIMEOUT = 60
