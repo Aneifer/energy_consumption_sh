@@ -11,7 +11,7 @@ import train_model
 def measurements(days: int) -> pd.DataFrame:
     """Zwei Postleitzahlen mit Tages- und Wochenrhythmus und etwas Zufall."""
     times = pd.date_range("2024-01-01", periods=days * 96, freq="15min", tz="UTC")
-    rhythm = 0.1 + 0.05 * np.sin(times.hour / 24 * 2 * np.pi) + 0.03 * (times.dayofweek >= 5)
+    rhythm = 0.1 + 0.05 * np.sin(times.hour / 24 * 2 * np.pi) + 0.03 * (times.day_of_week >= 5)
     noise = np.random.default_rng(1).normal(0, 0.005, len(times))
     return pd.concat(
         pd.DataFrame(

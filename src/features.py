@@ -33,7 +33,7 @@ def build_features(hourly: pd.Series) -> pd.DataFrame:
     # Menschen richten sich nach der Ortszeit, die Daten stehen in UTC.
     local = hourly.index.tz_convert("Europe/Zurich")
     table = pd.DataFrame(
-        {TARGET: hourly, "hour": local.hour, "weekday": local.dayofweek, "month": local.month},
+        {TARGET: hourly, "hour": local.hour, "weekday": local.day_of_week, "month": local.month},
         index=hourly.index,
     )
     for hours in LAG_HOURS:
