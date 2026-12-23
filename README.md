@@ -5,8 +5,6 @@ This project predicts the energy consumption of households up to 72 hours ahead,
 
 In the last four weeks of data (until 20 December 2026), the model was off by 0.042 kWh per meter and hour (RMSE). Repeating the value from the week before was off by 0.058 kWh.
 
-Updated: December 2026
-
 ## Data Sources
 - **Smart Meter Data**: Aggregated consumption data per location code.
 - **Calendar Data**: Differentiation between weekdays and weekends.
