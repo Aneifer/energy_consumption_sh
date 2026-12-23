@@ -85,26 +85,26 @@ ipython_config.py
 # Jupyter Notebook Checkpoints
 .ipynb_checkpoints/
 
-# Jupyter Kernel Spezifikationen (falls nicht versioniert)
+# Jupyter kernel specs
 energy-smart-home/share/jupyter/kernels/
 
 # Jupyter Cache
 .jupyter/
 
-# Virtuelle Umgebungen (falls in `energy-smart-home/venv` oder `bin`)
+# Virtual environments
 energy-smart-home/bin/
 energy-smart-home/venv/
 
-# pyenv# Jupyter Notebook Checkpoints
+# Jupyter Notebook Checkpoints
 .ipynb_checkpoints/
 
-# Jupyter Kernel Spezifikationen (falls nicht versioniert)
+# Jupyter kernel specs
 energy-smart-home/share/jupyter/kernels/
 
 # Jupyter Cache
 .jupyter/
 
-# Virtuelle Umgebungen (falls in `energy-smart-home/venv` oder `bin`)
+# Virtual environments
 energy-smart-home/
 energy-smart-home/bin/
 energy-smart-home/venv/

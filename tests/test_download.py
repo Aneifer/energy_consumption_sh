@@ -25,5 +25,5 @@ def test_ignores_names_that_would_leave_the_target_folder():
 
 @pytest.mark.parametrize("html", ["", page(), page("x.csv.gz"), page(panel="dataset-a-panel")])
 def test_reports_a_changed_page(html):
-    with pytest.raises(ValueError, match="Seite umgebaut"):
+    with pytest.raises(ValueError, match="page changed"):
         find_files(html)

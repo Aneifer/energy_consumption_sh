@@ -1,4 +1,4 @@
-"""Bewertet das Modell. Bricht ab, wenn es schlechter ist als eine einfache Faustregel."""
+"""Evaluate the model. Fail if it does not beat a simple baseline."""
 
 import json
 import sys
@@ -11,7 +11,7 @@ from features import BASELINE, FEATURES, METRICS_PATH, MODEL_PATH, TARGET, load_
 
 
 def evaluate(model, table: pd.DataFrame) -> dict[str, float | str]:
-    """Vergleicht das Modell mit der Regel "wie zur selben Zeit vor einer Woche"."""
+    """Compare the model with the baseline "same time last week"."""
     return {
         "test_start": table.index.min().isoformat(),
         "test_end": table.index.max().isoformat(),
@@ -26,7 +26,7 @@ def main() -> None:
     METRICS_PATH.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(metrics, indent=2))
     if metrics["rmse_model"] >= metrics["rmse_baseline"]:
-        sys.exit("Das Modell ist nicht besser als die Faustregel und wird nicht veröffentlicht.")
+        sys.exit("The model does not beat the baseline and is not published.")
 
 
 if __name__ == "__main__":

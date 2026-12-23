@@ -9,7 +9,7 @@ import train_model
 
 
 def measurements(days: int) -> pd.DataFrame:
-    """Zwei Postleitzahlen mit Tages- und Wochenrhythmus und etwas Zufall."""
+    """Two postal codes with a daily and weekly pattern plus noise."""
     times = pd.date_range("2024-01-01", periods=days * 96, freq="15min", tz="UTC")
     rhythm = 0.1 + 0.05 * np.sin(times.hour / 24 * 2 * np.pi) + 0.03 * (times.day_of_week >= 5)
     noise = np.random.default_rng(1).normal(0, 0.005, len(times))
@@ -57,7 +57,7 @@ def test_features_use_local_time_and_only_known_values():
     index = pd.date_range("2024-07-01", periods=400, freq="h", tz="UTC")
     table = features.build_features(pd.Series(range(400), index=index, dtype=float))
     first = table.iloc[0]
-    assert first["hour"] == (table.index[0].hour + 2) % 24  # Sommerzeit
+    assert first["hour"] == (table.index[0].hour + 2) % 24  # daylight saving time
     assert first[features.TARGET] - first["lag_72"] == 72
     assert min(features.LAG_HOURS) >= 72
 
@@ -100,10 +100,10 @@ def test_evaluation_rejects_a_bad_model(workspace, monkeypatch):
     features.METRICS_PATH.parent.mkdir()
     monkeypatch.setattr(evaluate_model, "load_split", lambda: (test, test))
     monkeypatch.setattr(evaluate_model.joblib, "load", lambda path: BadModel())
-    with pytest.raises(SystemExit, match="nicht besser"):
+    with pytest.raises(SystemExit, match="does not beat"):
         evaluate_model.main()
 
 
 def test_clean_stops_without_data(workspace):
-    with pytest.raises(SystemExit, match="Keine Daten"):
+    with pytest.raises(SystemExit, match="No data"):
         clean_sh_data.main()

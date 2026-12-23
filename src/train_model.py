@@ -1,4 +1,4 @@
-"""Trainiert das Vorhersagemodell mit allen Daten außer den letzten vier Wochen."""
+"""Train the forecast model on all data except the last four weeks."""
 
 import sys
 
@@ -16,10 +16,10 @@ def train(table: pd.DataFrame) -> HistGradientBoostingRegressor:
 def main() -> None:
     training, _ = load_split()
     if training.empty:
-        sys.exit("Zu wenige Daten: Das Training braucht mindestens drei Monate.")
+        sys.exit("Not enough data: training needs at least three months.")
     MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(train(training), MODEL_PATH)
-    print(f"Modell mit {len(training)} Stunden trainiert und unter {MODEL_PATH} gespeichert")
+    print(f"Trained on {len(training)} hours, saved to {MODEL_PATH}")
 
 
 if __name__ == "__main__":
