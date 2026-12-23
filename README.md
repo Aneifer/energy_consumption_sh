@@ -1,7 +1,11 @@
 # Smart Meter Energy Forecasting
 
 ## Overview
-This project aims to predict energy consumption for smart homes using aggregated smart meter data from the **CKW Open Data** platform. By leveraging machine learning models, I forecast energy demand for the next 24–72 hours to help users optimize their energy usage and reduce peak loads.
+This project predicts the energy consumption of households up to 72 hours ahead, so that they can shift their usage and reduce peak loads. The data are smart meter readings per postal code from **CKW Open Data** in Switzerland.
+
+In the last four weeks of data (until 20 December 2026), the model was off by 0.042 kWh per meter and hour (RMSE). Repeating the value from the week before was off by 0.058 kWh.
+
+Updated: December 2026
 
 ## Data Sources
 - **Smart Meter Data**: Aggregated consumption data per location code.
